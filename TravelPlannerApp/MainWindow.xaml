@@ -1,0 +1,99 @@
+﻿<Window x:Class="TravelPlannerApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:TravelPlannerApp"
+        mc:Ignorable="d"
+        Title="Планировщик путешествий" Height="550" Width="900"
+        Icon="travel_icon.ico"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель: Заголовок и кнопка добавления -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="Планировщик моих путешествий" 
+                       FontSize="24" 
+                       FontWeight="Bold" 
+                       VerticalAlignment="Center"/>
+
+            <Button x:Name="btnAddTrip" 
+        HorizontalAlignment="Right"
+        Height="38" Padding="15,0"
+        Click="BtnAddTrip_Click">
+                <StackPanel Orientation="Horizontal">
+                    <materialDesign:PackIcon Kind="PlusCircleOutline" Width="20" Height="20" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="Новая поездка" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Button>
+        </DockPanel>
+
+        <!-- Список поездок (карточки с изображениями) -->
+        <ListBox x:Name="LbTrips" Grid.Row="1" Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <materialDesign:Card Margin="0,5,0,10" Padding="15" Width="820">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="110"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Картинка поездки со скругленными углами и заглушкой -->
+                            <Border Grid.Column="0" CornerRadius="8" ClipToBounds="True" Width="100" Height="75" Margin="0,0,15,0">
+                                <Image Source="{Binding DisplayImagePath}" Stretch="UniformToFill"/>
+                            </Border>
+
+                            <!-- Информация о поездке -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                                <TextBlock Text="{Binding Destination}" FontSize="14" Margin="0,3,0,8" Opacity="0.8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Даты: " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding StartDate, StringFormat={}{0:dd.MM.yyyy}}"/>
+                                    <TextBlock Text=" — "/>
+                                    <TextBlock Text="{Binding EndDate, StringFormat={}{0:dd.MM.yyyy}}" Margin="0,0,15,0"/>
+
+                                    <TextBlock Text="Бюджет: " FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding Budget, StringFormat={}{0:N2} руб.}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Кнопки управления карточкой -->
+                            <StackPanel Grid.Column="2" Orientation="Vertical" VerticalAlignment="Center">
+                                <Button Content="Открыть" 
+            Width="100" Height="30" Margin="0,0,0,5"
+            Tag="{Binding TripID}"
+            Click="BtnOpenTrip_Click"/>
+
+                                <Button Content="Удалить" 
+            Width="100" Height="30" 
+            Tag="{Binding TripID}"
+            Background="#FFC62828" Foreground="White"
+            Click="BtnDeleteTrip_Click"/>
+                            
+                            </StackPanel>
+                        </Grid>
+                    </materialDesign:Card>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Заглушка для пустого списка поездок -->
+        <StackPanel x:Name="EmptyStatePanel" Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+            <materialDesign:PackIcon Kind="BagSuitcaseOutline" Width="64" Height="64" HorizontalAlignment="Center" Opacity="0.4" Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+            <TextBlock Text="У вас пока нет запланированных поездок" FontSize="18" FontWeight="SemiBold" Margin="0,12,0,4" HorizontalAlignment="Center" Opacity="0.7"/>
+            <TextBlock Text="Нажмите «Новая поездка», чтобы составить свой первый маршрут!" FontSize="14" HorizontalAlignment="Center" Opacity="0.5"/>
+        </StackPanel>
+    </Grid>
+</Window>

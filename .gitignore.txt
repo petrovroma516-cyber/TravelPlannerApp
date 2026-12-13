@@ -1,0 +1,9 @@
+# Временные файлы Visual Studio и сборки
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache

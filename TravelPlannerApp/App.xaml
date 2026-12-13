@@ -1,0 +1,29 @@
+﻿<Application x:Class="TravelPlannerApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TravelPlannerApp"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Подключаем светлую тему Material Design -->
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Light.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Фирменная палитра -->
+            <!-- Основной цвет (кнопки, заголовки) -->
+            <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="#FFC62828"/>
+            <SolidColorBrush x:Key="PrimaryHueLightBrush" Color="#FFEF5350"/>
+            <SolidColorBrush x:Key="PrimaryHueDarkBrush" Color="#FFB71C1C"/>
+
+            <!-- Акцентный цвет -->
+            <SolidColorBrush x:Key="SecondaryAccentBrush" Color="#FFFF7043"/>
+
+            <!-- Красный фон приложения (мягкий светло-красный оттенок) -->
+            <SolidColorBrush x:Key="MaterialDesignPaper" Color="#FFFFCDD2"/>
+
+            <!-- Цвет основного текста -->
+            <SolidColorBrush x:Key="MaterialDesignBody" Color="#FF212121"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
